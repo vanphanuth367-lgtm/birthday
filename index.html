@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#451724">
+  <title>A Birthday Surprise for My Sister</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="gate" class="gate">
+      <div class="paper-card">
+        <div class="envelope" aria-hidden="true"><span>♥</span></div>
+        <p class="eyebrow">A birthday blessing for you</p>
+        <h1>Happy Birthday, Sister!</h1>
+        <p class="subtitle">May your year be filled with joy <span class="red-heart">❤️</span></p>
+        <form id="code-form" autocomplete="off">
+          <label class="code-label" for="digit-0">Enter our secret code to open</label>
+          <div class="digits" id="digits"></div>
+          <p id="code-error" class="error" role="alert"></p>
+          <button type="button" id="hint" class="text-button">Need a hint?</button>
+          <p id="hint-text" class="hint-text" hidden>Try 251226 to open your surprise.</p>
+          <button class="sr-only" type="submit">Open surprise</button>
+        </form>
+        <div class="ornament" aria-hidden="true">♥ <b>✦</b> ♥</div>
+      </div>
+    </section>
+    <section id="intro" class="intro night" hidden aria-live="polite">
+      <div class="stars-bg"></div>
+      <div class="intro-copy"><p id="intro-line"></p><h2 id="intro-title"></h2></div>
+      <button id="skip-intro" class="skip">Skip intro →</button>
+    </section>
+    <div id="surprise" hidden>
+      <nav class="nav" aria-label="Birthday sections">
+        <a href="#balloons" class="brand">Birthday Blessings <span>♥</span></a>
+        <div class="nav-links">
+          <a href="#balloons">Balloons</a><a href="#gallery">Gallery</a><a href="#letter">Letter</a><a href="#music">Music</a><a href="#story">Wishes</a><a href="#stars">Stars</a><a href="#gifts">Gifts</a><a href="#hearts">Hearts</a>
+        </div>
+      </nav>
+      <section id="balloons" class="section wine">
+        <header><p class="eyebrow">For my dear sister</p><h2>Balloon Blessings</h2><p>Tap each balloon to reveal a birthday blessing ❤️</p></header>
+        <div id="balloon-field" class="balloon-field"></div>
+        <p id="balloon-count" class="section-note">0 of 5 blessings opened</p>
+        <a class="next" href="#gallery">Explore the gallery ↓</a>
+      </section>
+      <section id="gallery" class="section cream">
+        <header><h2>Gallery of Blessings</h2><p>Swipe through your birthday wishes ✨</p></header>
+        <div id="gallery-stage" class="gallery-stage" tabindex="0" aria-label="Photo carousel. Use left and right arrow keys."></div>
+        <div class="gallery-controls"><button id="gallery-prev" aria-label="Previous photo">←</button><span id="gallery-count"></span><button id="gallery-next" aria-label="Next photo">→</button></div>
+        <p class="section-note">Tap the center photo to read its blessing</p>
+      </section>
+      <section id="letter" class="section wine">
+        <header><h2>A Letter for My Sister</h2><p>Birthday blessings from my heart ❤️</p></header>
+        <button id="open-letter" class="letter-envelope"><span>♥</span> Open your letter</button>
+      </section>
+      <section id="music" class="section wine music-section">
+        <header><h2>Birthday Playlist</h2><p>Music to celebrate your special day</p></header>
+        <div class="player">
+          <div class="record" id="record"><span>♥</span></div>
+          <h3 id="track-title">Your birthday playlist</h3>
+          <p id="track-status">Add your own audio files to listen together.</p>
+          <audio id="audio" controls preload="metadata"></audio>
+          <label class="upload">＋ Add music<input type="file" id="music-files" accept="audio/*" multiple></label>
+          <ol id="track-list"></ol>
+        </div>
+      </section>
+      <section id="story" class="section cream">
+        <header><h2>Wishes for Your Future</h2><p>May these blessings follow you through life ✨</p></header>
+        <div class="timeline">
+          <article><strong>Health ❤️</strong><p>May you always have strength and good health.</p></article>
+          <article><strong>Happiness 🌷</strong><p>May your days be full of laughter and joy.</p></article>
+          <article><strong>Success ✨</strong><p>May your hard work lead you to wonderful opportunities.</p></article>
+          <article><strong>Peace 🕊️</strong><p>May your heart always find comfort and peace.</p></article>
+        </div>
+      </section>
+      <section id="stars" class="section night">
+        <div class="stars-bg"></div>
+        <header><h2>Stars of Blessing</h2><p>Tap each star to discover a wish for you ⭐</p></header>
+        <div class="constellation" id="constellation"></div>
+        <p id="star-count" class="section-note">0 of 6 stars discovered</p>
+      </section>
+      <section id="gifts" class="section cream">
+        <header><h2>Gifts of Good Wishes</h2><p>Find the three hidden birthday blessings 🎁</p></header>
+        <div id="gift-field" class="gift-field"></div>
+        <p id="gift-count" class="section-note">0 / 3 gifts found</p>
+      </section>
+      <section id="hearts" class="section wine">
+        <header><h2>Catch the Hearts</h2><p>Collect 20 hearts to reveal a final blessing ❤️</p></header>
+        <p id="heart-count" class="heart-count">0 / 20 hearts</p>
+        <div id="heart-field" class="heart-field"><button id="start-hearts" class="primary">Start collecting</button></div>
+        <p id="heart-secret" class="section-note" hidden>Happy Birthday, dear sister! May you be surrounded by love, protected from harm, and blessed with happiness in every new chapter. ✨</p>
+      </section>
+      <footer>With love and birthday blessings for my sister ♥</footer>
+    </div>
+  </main>
+  <dialog id="memory-dialog">
+    <button id="close-dialog" class="close" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
